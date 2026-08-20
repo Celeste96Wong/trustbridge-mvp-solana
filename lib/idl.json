@@ -1,0 +1,254 @@
+{
+  "address": "474Vx9pxjHozLRgR42nAk1AkawQ2takAPKQkmgQnQ3LR",
+  "metadata": {
+    "name": "trustbridge",
+    "version": "0.2.0",
+    "spec": "0.1.0",
+    "description": "TrustBridge — a trust layer for getting work done with people you don't yet know: agreements, escrow, dispute evidence, and a public listing/application marketplace"
+  },
+  "instructions": [
+    {
+      "name": "create_agreement",
+      "discriminator": [220, 156, 65, 172, 252, 68, 74, 233],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "agreement", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": [
+        { "name": "agreement_id", "type": "u64" },
+        { "name": "worker", "type": "pubkey" },
+        { "name": "amount", "type": "u64" },
+        { "name": "milestone_count", "type": "u8" }
+      ]
+    },
+    {
+      "name": "fund_escrow",
+      "discriminator": [155, 18, 218, 141, 182, 213, 69, 201],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "agreement", "writable": true },
+        { "name": "escrow", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_agreement",
+      "discriminator": [75, 89, 85, 4, 100, 216, 143, 37],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "agreement", "writable": true }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_listing",
+      "discriminator": [18, 168, 45, 24, 191, 31, 117, 54],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "listing", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": [
+        { "name": "listing_id", "type": "u64" },
+        { "name": "title", "type": "string" },
+        { "name": "budget_per_position", "type": "u64" },
+        { "name": "milestone_count", "type": "u8" },
+        { "name": "positions_total", "type": "u8" }
+      ]
+    },
+    {
+      "name": "cancel_listing",
+      "discriminator": [41, 183, 50, 232, 230, 233, 157, 70],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "listing", "writable": true }
+      ],
+      "args": []
+    },
+    {
+      "name": "apply_to_listing",
+      "discriminator": [254, 31, 254, 201, 159, 109, 54, 113],
+      "accounts": [
+        { "name": "applicant", "writable": true, "signer": true },
+        { "name": "listing", "writable": false },
+        { "name": "application", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": [{ "name": "note", "type": "string" }]
+    },
+    {
+      "name": "select_applicant",
+      "discriminator": [68, 176, 181, 113, 191, 81, 156, 174],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "listing", "writable": true },
+        { "name": "application", "writable": true },
+        { "name": "agreement", "writable": true },
+        { "name": "escrow", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": []
+    },
+    {
+      "name": "submit_milestone",
+      "discriminator": [35, 96, 220, 215, 102, 83, 139, 52],
+      "accounts": [
+        { "name": "worker", "signer": true },
+        { "name": "agreement", "writable": true }
+      ],
+      "args": []
+    },
+    {
+      "name": "approve_milestone",
+      "discriminator": [145, 85, 92, 60, 50, 130, 219, 106],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "agreement", "writable": true },
+        { "name": "escrow", "writable": true },
+        { "name": "worker", "writable": true }
+      ],
+      "args": []
+    },
+    {
+      "name": "raise_dispute",
+      "discriminator": [41, 243, 1, 51, 150, 95, 246, 73],
+      "accounts": [
+        { "name": "client", "writable": true, "signer": true },
+        { "name": "agreement", "writable": true }
+      ],
+      "args": []
+    },
+    {
+      "name": "submit_evidence",
+      "discriminator": [12, 169, 228, 194, 229, 31, 44, 39],
+      "accounts": [
+        { "name": "submitter", "writable": true, "signer": true },
+        { "name": "agreement", "writable": false },
+        { "name": "evidence", "writable": true },
+        { "name": "system_program" }
+      ],
+      "args": [{ "name": "evidence_hash", "type": { "array": ["u8", 32] } }]
+    }
+  ],
+  "accounts": [
+    { "name": "Agreement", "discriminator": [83, 212, 5, 110, 225, 249, 197, 84] },
+    { "name": "Escrow", "discriminator": [31, 213, 123, 187, 186, 22, 218, 155] },
+    { "name": "Evidence", "discriminator": [160, 73, 93, 206, 99, 242, 62, 92] },
+    { "name": "Listing", "discriminator": [218, 32, 50, 73, 43, 134, 26, 58] },
+    { "name": "Application", "discriminator": [219, 9, 27, 113, 208, 126, 203, 30] }
+  ],
+  "errors": [
+    { "code": 6000, "name": "InvalidAmount", "msg": "Amount must be greater than 0" },
+    { "code": 6001, "name": "InvalidMilestoneCount", "msg": "Milestone count must be greater than 0" },
+    { "code": 6002, "name": "InvalidStatus", "msg": "Agreement is not in the correct status for this action" },
+    { "code": 6003, "name": "Unauthorized", "msg": "You are not authorized to perform this action" },
+    { "code": 6004, "name": "CannotCancel", "msg": "Agreement cannot be cancelled at this stage" },
+    { "code": 6005, "name": "NotAParty", "msg": "Only the client or worker of this agreement can submit evidence" },
+    { "code": 6006, "name": "TitleTooLong", "msg": "Title must be 64 characters or fewer" },
+    { "code": 6007, "name": "NoteTooLong", "msg": "Note must be 200 characters or fewer" },
+    { "code": 6008, "name": "InvalidPositions", "msg": "Number of positions must be greater than 0" },
+    { "code": 6009, "name": "ListingNotOpen", "msg": "This listing is not open" },
+    { "code": 6010, "name": "ApplicationNotPending", "msg": "This application is not pending" },
+    { "code": 6011, "name": "CannotApplyToOwnListing", "msg": "You cannot apply to your own listing" }
+  ],
+  "types": [
+    {
+      "name": "Agreement",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "client", "type": "pubkey" },
+          { "name": "worker", "type": "pubkey" },
+          { "name": "agreement_id", "type": "u64" },
+          { "name": "amount", "type": "u64" },
+          { "name": "milestone_count", "type": "u8" },
+          { "name": "status", "type": { "defined": { "name": "AgreementStatus" } } },
+          { "name": "created_at", "type": "i64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "Escrow",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "agreement", "type": "pubkey" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "Evidence",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "agreement", "type": "pubkey" },
+          { "name": "submitter", "type": "pubkey" },
+          { "name": "evidence_hash", "type": { "array": ["u8", 32] } },
+          { "name": "submitted_at", "type": "i64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "Listing",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "client", "type": "pubkey" },
+          { "name": "listing_id", "type": "u64" },
+          { "name": "title", "type": "string" },
+          { "name": "budget_per_position", "type": "u64" },
+          { "name": "milestone_count", "type": "u8" },
+          { "name": "positions_total", "type": "u8" },
+          { "name": "positions_filled", "type": "u8" },
+          { "name": "status", "type": { "defined": { "name": "ListingStatus" } } },
+          { "name": "created_at", "type": "i64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "Application",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "listing", "type": "pubkey" },
+          { "name": "applicant", "type": "pubkey" },
+          { "name": "note", "type": "string" },
+          { "name": "status", "type": { "defined": { "name": "ApplicationStatus" } } },
+          { "name": "applied_at", "type": "i64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "AgreementStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          { "name": "Created" }, { "name": "Funded" }, { "name": "InProgress" },
+          { "name": "Submitted" }, { "name": "Approved" }, { "name": "Disputed" },
+          { "name": "Paid" }, { "name": "Cancelled" }
+        ]
+      }
+    },
+    {
+      "name": "ListingStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [{ "name": "Open" }, { "name": "Filled" }, { "name": "Cancelled" }]
+      }
+    },
+    {
+      "name": "ApplicationStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [{ "name": "Pending" }, { "name": "Selected" }]
+      }
+    }
+  ]
+}

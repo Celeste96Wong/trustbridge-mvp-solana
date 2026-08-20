@@ -1,0 +1,440 @@
+/* ==========================================================================
+   TrustBridge — Global Styles
+   Plain CSS (no Tailwind) — keeps the toolchain light for local dev.
+   Palette matches the pitch deck: navy + teal.
+   全局样式，配色延续 pitch deck 的 navy + teal，不用 Tailwind，本地开发工具链更轻量。
+   ========================================================================== */
+
+:root {
+  --navy: #0f2a3d;
+  --navy-light: #1c3f58;
+  --teal: #17b896;
+  --teal-dark: #0e8a6e;
+  --text-dark: #1a1a2e;
+  --muted: #5a6472;
+  --bg-light: #f7f9fa;
+  --card-bg: #ffffff;
+  --border: #e3e8eb;
+  --red: #d64545;
+  --red-bg: #fceeee;
+  --red-border: #f0c8c8;
+  --amber: #c89b3c;
+  --amber-bg: #fbefd9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------- layout shell ---------- */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ---------- navbar ---------- */
+
+.navbar {
+  background: var(--navy);
+  padding: 16px 0;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.navbar-logo span {
+  color: var(--teal);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--navy);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-lg {
+  padding: 14px 24px;
+  font-size: 15px;
+}
+
+/* ---------- cards ---------- */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.card-dark {
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+}
+
+.card-link {
+  display: block;
+  cursor: pointer;
+}
+
+.card-link:hover {
+  border-color: var(--teal);
+}
+
+/* ---------- typography helpers ---------- */
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+/* ---------- forms ---------- */
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.field .hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+/* ---------- status badges ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-created {
+  background: #eaf1f8;
+  color: #2b5b8c;
+}
+.badge-funded {
+  background: #eaf3ee;
+  color: var(--teal-dark);
+}
+.badge-submitted {
+  background: var(--amber-bg);
+  color: #8a6a20;
+}
+.badge-approved,
+.badge-paid {
+  background: #e4f7f0;
+  color: var(--teal-dark);
+}
+.badge-disputed {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.badge-cancelled {
+  background: #eee;
+  color: var(--muted);
+}
+
+/* ---------- tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--navy);
+  border-bottom-color: var(--teal);
+}
+
+/* ---------- alerts ---------- */
+
+.alert {
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: var(--red-bg);
+  border: 1px solid var(--red-border);
+  color: #8a2d2d;
+}
+
+.alert-info {
+  background: #eaf1f8;
+  border: 1px solid #cfe0ee;
+  color: #2b5b8c;
+}
+
+/* ---------- misc ---------- */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stack-16 > * + * {
+  margin-top: 16px;
+}
+
+/* ---------- listing cards (public browse grid) ---------- */
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.listing-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listing-card:hover {
+  border-color: var(--teal);
+}
+
+.listing-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+
+.listing-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.listing-card-budget {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- application rows (client reviewing applicants) ---------- */
+
+.application-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.application-row:last-child {
+  border-bottom: none;
+}
+
+.application-note {
+  font-size: 14px;
+  color: var(--text-dark);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ---------- trust signal chip ---------- */
+
+.trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  background: #e4f7f0;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.trust-chip.trust-chip-warn {
+  color: var(--red);
+  background: var(--red-bg);
+}
+
+.trust-chip.trust-chip-neutral {
+  color: var(--muted);
+  background: #eee;
+}
+
+/* ---------- pill toggle (Browse public / My Activity) ---------- */
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
